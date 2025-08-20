@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQ解答之書 - 情緒智能成長指南</title>
+    <script src="https://jpn01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcdn.tailwindcss.com%2F&data=05%7C02%7C%7Ceb89f458449c43e8730408dde00fcaa7%7C84df9e7fe9f640afb435aaaaaaaaaaaa%7C1%7C0%7C638913080621591242%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3eF%2BKAziCB1I1E8uklrNHqVE2z%2FaWr69Jo%2B4pxoQDV4%3D&reserved=0"></script>
+    <style>
+        @import url('https://jpn01.safelinks.protection.outlook.com/?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DNoto%2BSans%2BTC%3Awght%40300%3B400%3B500%3B700%26display%3Dswap&data=05%7C02%7C%7Ceb89f458449c43e8730408dde00fcaa7%7C84df9e7fe9f640afb435aaaaaaaaaaaa%7C1%7C0%7C638913080621615852%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=B0QDe%2F0UYxktFFjQM%2FsANrxMVPMxvUnsKQ2qptWw6iM%3D&reserved=0');
+       
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+       
+        .book-glow {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.3), 0 0 80px rgba(6, 182, 212, 0.1);
+        }
+       
+        .answer-appear {
+            animation: fadeInUp 0.8s ease-out;
+        }
+       
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
+        .button-press {
+            animation: buttonPress 0.2s ease-in-out;
+        }
+       
+        @keyframes buttonPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+       
+        .cyber-border {
+            background: linear-gradient(45deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+       
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+       
+        .category-badge {
+            animation: pulse 2s infinite;
+        }
+       
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+       
+        .level-up {
+            animation: levelUp 1s ease-out;
+        }
+       
+        @keyframes levelUp {
+            0% { transform: scale(1); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-black flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl shadow-2xl book-glow p-6 text-center border border-cyan-500/30">
+        <!-- 標題區域 -->
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-cyan-300 mb-1">EQ解答之書</h1>
+            <p class="text-slate-400 text-sm">情緒智能成長指南</p>
+        </div>
+       
+        <!-- 等級和經驗值 -->
+        <div class="mb-6 bg-slate-700/50 rounded-2xl p-4 border border-cyan-500/20">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-cyan-300 font-semibold">EQ等級 <span id="level">1</span></span>
+                <span class="text-slate-400 text-sm"><span id="exp">0</span>/100 EXP</span>
+            </div>
+            <div class="w-full bg-slate-600 rounded-full h-2">
+                <div id="expBar" class="progress-bar bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+       
+        <!-- 類別選擇 -->
+        <div class="mb-6">
+            <p class="text-slate-300 text-sm mb-3">選擇成長領域</p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="selectCategory('self-awareness')" class="category-btn bg-purple-600/20 border border-purple-500/30 text-purple-300 py-2 px-3 rounded-lg hover:bg-purple-600/30 transition-all">
+                    自我覺察
+                </button>
+                <button onclick="selectCategory('self-management')" class="category-btn bg-green-600/20 border border-green-500/30 text-green-300 py-2 px-3 rounded-lg hover:bg-green-600/30 transition-all">
+                    自我管理
+                </button>
+                <button onclick="selectCategory('social-awareness')" class="category-btn bg-yellow-600/20 border border-yellow-500/30 text-yellow-300 py-2 px-3 rounded-lg hover:bg-yellow-600/30 transition-all">
+                    社會覺察
+                </button>
+                <button onclick="selectCategory('relationship')" class="category-btn bg-pink-600/20 border border-pink-500/30 text-pink-300 py-2 px-3 rounded-lg hover:bg-pink-600/30 transition-all">
+                    人際技巧
+                </button>
+                <button onclick="selectCategory('decision-making')" class="category-btn bg-orange-600/20 border border-orange-500/30 text-orange-300 py-2 px-3 rounded-lg hover:bg-orange-600/30 transition-all col-span-2">
+                    負責任決定
+                </button>
+            </div>
+        </div>
+       
+        <!-- 主按鈕 -->
+        <button
+            id="askButton"
+            class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold py-4 px-8 rounded-2xl shadow-lg transform transition-all duration-200 hover:scale-105 mb-6 cyber-border"
+            onclick="getAnswer()"
+        >
+            獲得今日指引
+        </button>
+       
+        <!-- 答案顯示區域 -->
+        <div id="answerArea" class="hidden">
+            <div class="bg-slate-700/50 rounded-2xl p-5 shadow-inner border border-cyan-500/20">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-cyan-300 font-semibold">今日指引</h3>
+                    <span id="categoryBadge" class="category-badge px-2 py-1 rounded-full text-xs font-medium"></span>
+                </div>
+                <p id="answerText" class="text-slate-200 text-base leading-relaxed mb-3"></p>
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span>編號：<span id="answerNumber"></span></span>
+                    <span>+10 EXP</span>
+                </div>
+            </div>
+        </div>
+       
+        <!-- 成就提示 -->
+        <div id="levelUpNotice" class="hidden mt-4 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 rounded-xl p-3">
+            <p class="text-yellow-300 font-semibold text-sm">🎉 等級提升！</p>
+            <p class="text-yellow-200 text-xs">你的EQ正在穩步成長</p>
+        </div>
+       
+        <!-- 統計資訊 -->
+        <div class="mt-6 grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700/30 rounded-lg p-2">
+                <div class="text-slate-400">今日</div>
+                <div class="text-cyan-300 font-semibold" id="todayCount">0</div>
+            </div>
+            <div class="bg-slate-700/30 rounded-lg p-2">
+                <div class="text-slate-400">總計</div>
+                <div class="text-cyan-300 font-semibold" id="totalCount">0</div>
+            </div>
+            <div class="bg-slate-700/30 rounded-lg p-2">
+                <div class="text-slate-400">連續</div>
+                <div class="text-cyan-300 font-semibold" id="streakCount">0</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 遊戲化數據
+        let gameData = {
+            level: 1,
+            exp: 0,
+            todayCount: 0,
+            totalCount: 0,
+            streakCount: 0,
+            lastDate: null,
+            selectedCategory: 'random'
+        };
+       
+        // 載入遊戲數據
+        function loadGameData() {
+            const saved = localStorage.getItem('eqBookData');
+            if (saved) {
+                gameData = { ...gameData, ...JSON.parse(saved) };
+            }
+           
+            // 檢查是否是新的一天
+            const today = new Date().toDateString();
+            if (gameData.lastDate !== today) {
+                if (gameData.lastDate && new Date(gameData.lastDate).getTime() === new Date(today).getTime() - 86400000) {
+                    // 連續天數+1
+                } else if (gameData.lastDate) {
+                    gameData.streakCount = 0; // 中斷連續
+                }
+                gameData.todayCount = 0;
+                gameData.lastDate = today;
+            }
+           
+            updateUI();
+        }
+       
+        // 儲存遊戲數據
+        function saveGameData() {
+            localStorage.setItem('eqBookData', JSON.stringify(gameData));
+        }
+       
+        // 更新UI
+        function updateUI() {
+            document.getElementById('level').textContent = gameData.level;
+            document.getElementById('exp').textContent = gameData.exp;
+            document.getElementById('expBar').style.width = `${gameData.exp}%`;
+            document.getElementById('todayCount').textContent = gameData.todayCount;
+            document.getElementById('totalCount').textContent = gameData.totalCount;
+            document.getElementById('streakCount').textContent = gameData.streakCount;
+        }
+       
+        // 選擇類別
+        function selectCategory(category) {
+            gameData.selectedCategory = category;
+           
+            // 更新按鈕樣式
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-cyan-400');
+            });
+            event.target.classList.add('ring-2', 'ring-cyan-400');
+        }
+       
+        // 360個EQ指引內容
+        const answers = {
+            'self-awareness': [
+                // 自我覺察 (72個)
+               "先搞懂自己在想什麼，才知道要怎麼出招。",
+                       "你情緒的語言，就是你人生的導航。",
+                       "有時候「不開心」只是提醒你該休息了。",
+                       "懂得自己怕什麼，比假裝勇敢更強大。",
+                       "認清自己的缺點，才能真正利用優點。",
+                       "別人看你怎樣，不等於你就是那樣。",
+                       "今天的情緒，不代表你的一生。",
+                       "想法不同，不等於你就是錯的。",
+                       "誠實面對自己，是一種超能力。",
+                       "你不需要一直完美，真實已經很酷。",
+                       "看懂自己的慣性，才有選擇權。",
+                       "你不是情緒的奴隸，而是駕駛員。",
+                       "認清自己，也是在擁抱自己。",
+                       "那些不舒服，其實在告訴你「重要的事」。",
+                       "不要怕與眾不同，那可能就是你的能量來源。",
+                       "把內心的雜音寫下來，你會更清楚。",
+                       "知道自己能承受多少，就不會輕易被壓垮。",
+                       "今天的你，已經比昨天更懂自己。",
+                       "別害怕內向或外向，做自己就是方向。",
+                       "你的情緒，不是用來壓抑，而是用來理解的。",
+                       "你的偏見和刻板印象，不是宿命，而是可以改的設定。",
+                       "當你對某人特別敏感，可能是照到自己的影子。",
+                       "你的底線，會在壓力下顯露出來。",
+                       "好奇自己，而不是批判自己。",
+                       "你在不同場合展現的樣子，都是「你的一部分」。",
+                       "情緒不是敵人，而是信差。",
+                       "抓到自己的自動反應，就是改變的第一步。",
+                       "問自己：我現在的選擇，是出於害怕還是出於喜歡？",
+                       "你怎麼跟自己講話，會偷偷塑造你的世界。",
+                       "每個情緒背後，都有一個需求在敲門。",
+                       "過去塑造了你，但別讓它限制你。",
+                       "哪些時候你最像自己？哪些時候你在演戲？",
+                       "你的能力是可以升級的，不是固定屬性。",
+                       "被觸動的時候，先問：這讓我想起什麼？",
+                       "情緒強烈，不代表事情真的大。",
+                       "接受自己的陰影，它們也能成為力量。",
+                       "直覺是經驗的濃縮，信任，但別盲信。",
+                       "你的防禦，有時保護你，也可能困住你。",
+                       "大決定之前，先檢查情緒是不是在開車。",
+                       "你有很多身份，不需要被單一標籤框住。",
+                       "別用別人的進度條衡量自己。",
+                       "感到羞恥時，分清是自己的聲音，還是別人塞給你的。",
+                       "找出讓你一再踩雷的觸發點，這就是地圖。",
+                       "自我接納不是停滯，而是溫柔的起點。",
+                       "你的反應，就是別人認識你的名片。",
+                       "觀察自己最有能量的時刻，那是你的本色。",
+                       "有些信念只是過時的「防毒軟體」，該刪就刪。",
+                       "認識情緒，才有管理的可能。",
+                       "價值觀不是一成不變的，長大了要更新版本。",
+                       "當你批判別人，其實是在審判自己。",
+                       "情緒記憶會超長待機，留意它怎麼影響你。",
+                       "壓力下的反應，會暴露最真實的自己。",
+                       "你的自言自語，能當你最好的隊友，也能當你最大的黑粉。",
+                       "每個人都有情緒節奏，不需要跟別人比快。",
+                       "你的情緒，是通往需求的窗口。",
+                       "什麼時候你會戴面具？什麼時候能素顏？",
+                       "事件影響小，但你怎麼反應，會決定體驗大小。",
+                       "起伏很正常，不必為了「正常」而焦慮。",
+                       "信念是濾鏡，記得時不時清一下。",
+                       "不安是提醒：哪個需求被忽略了？",
+                       "情緒智慧，來自於經驗+反思的組合拳。",
+                       "關係裡的你，可能比你自己更誠實。",
+                       "情緒的速度和強度，其實都能調節。",
+                       "接受自己的學習曲線，不必加速下載。",
+                       "你可以選擇不聽從那個超嚴厲的內心批評。",
+                       "找出自己健康和不健康的反應模式。",
+                       "你的價值，不該只靠別人的按讚數決定。",
+                       "困惑時，回到核心價值觀，它像指南針。",
+                       "情緒是來訪的客人，不會常住。",
+                       "觀察你最有創意的時刻，那是靈感入口。",
+                       "過去的經驗是資源，不是拖油瓶。",
+                       "當你迷路時，回到當下，重新遇見自己。"
+            ],
+            'self-management': [
+                // 自我管理 (72個)
+               "沒有人能替你按下「開始」，只有你自己。",
+                       "先動手做一點點，比想一百次有用。",
+                       "再累，也要留一點力氣給夢想。",
+                       "當你能管住情緒，壓力就管不住你。",
+                       "有時候「先睡覺」就是最好的管理方式。",
+                       "先把小事做好，大事自然有路。",
+                       "給自己一個期限，不然永遠不會開始。",
+                       "成功不是靠熱血，是靠規律。",
+                       "能放下手機五分鐘，就是你的勝利。",
+                       "設定目標，不是限制自己，而是給自己方向。",
+                       "小步快跑，也是一種前進。",
+                       "不要跟別人比快，先把自己的步伐走穩。",
+                       "記住：休息不是偷懶，而是續航。",
+                       "能堅持一天，就能堅持十天。",
+                       "面對壓力，先深呼吸，不要急著反應。",
+                       "紀律是最酷的超能力。",
+                       "自我激勵不是喊口號，而是每天做一點。",
+                       "偶爾拖延沒關係，但別忘了回來。",
+                       "把焦慮變成行動，事情會簡單很多。",
+                       "先管理自己，才有資格改變世界。",
+                       "深呼吸三次，讓理性重新上線。",
+                       "設定一個今天就能完成的小目標。",
+                       "當你想放棄時，問自己：我已經走了多遠？",
+                       "壓力是成長的信號，不是失敗的證明。",
+                       "制定計劃B，當A行不通時你就不會慌張。",
+                       "每天花10分鐘整理思緒，混亂的頭腦做不出好決定。",
+                       "學會說不，你的時間和精力都是有限資源。",
+                       "情緒來了先暫停，問自己：我現在需要什麼？",
+                       "設定界限不是自私，是為了更好地照顧自己和他人。",
+                       "失敗是數據，不是判決，分析它然後繼續前進。",
+                       "你的注意力在哪裡，你的能量就在哪裡。",
+                       "建立晨間例行公事，好的開始是成功的一半。",
+                       "當情緒激動時，給自己24小時冷靜期再做決定。",
+                       "把手機放遠一點，專注力是現代最稀缺的資源。",
+                       "每完成一個任務就慶祝一下，大腦需要正向回饋。",
+                       "壓力大時做運動，身體動起來心情會跟著改善。",
+                       "設定每日三件事清單，完成比完美更重要。",
+                        "學會委託，你不需要親自做所有事情。",
+                       "情緒低落時做簡單的事，維持動力比追求效率重要。",
+                       "建立睡前儀式，好的休息是高效的基礎。",
+                       "用番茄工作法，25分鐘專注比8小時分心有效。",
+                       "寫下你的擔憂，把它們從腦中移到紙上。",
+                       "設定獎勵機制，完成困難任務後給自己一個小禮物。",
+                       "學會識別你的情緒觸發點，預防比治療容易。",
+                       "建立支持系統，困難時有人可以求助。",
+                       "定期檢視目標，確保你還在正確的軌道上。",
+                       "用正向自我對話取代負面批判。",
+                       "建立緊急情緒處理包：音樂、運動、朋友、興趣。",
+                       "學會延遲滿足，長期目標比短期快樂更重要。",
+                       "每天記錄三件感恩的事，正向心態需要練習。",
+                       "設定工作和休息的界限，持續燃燒會耗盡。",
+                       "用視覺化技巧想像成功的場景，大腦會幫你實現。",
+                       "建立錯誤處理流程，犯錯時知道該怎麼辦。",
+                       "學會情緒標籤，能命名的情緒更容易管理。",
+                       "設定環境提示，讓好習慣變得更容易執行。",
+                       "用時間盒技巧，為每個任務設定明確的時間限制。",
+                       "建立能量管理系統，在高能量時做重要的事。",
+                       "學會說「我需要時間考慮」，不要被迫立即決定。",
+                       "用進度追蹤工具，看見自己的成長軌跡。",
+                       "建立壓力釋放閥，定期做讓你放鬆的事情。",
+                       "學會重新框架，換個角度看問題會有不同答案。",
+                       "設定每週回顧時間，檢視什麼有效什麼需要調整。",
+                       "用身體語言影響情緒，挺直腰桿會讓你更有信心。",
+                       "建立決策框架，重要決定有流程可循。",
+                       "學會接受不完美，完成比完美更有價值。",
+                       "用正念技巧回到當下，焦慮通常來自對未來的擔憂。",
+                       "建立習慣堆疊，把新習慣附加在舊習慣上。",
+                       "學會能量投資，把精力花在最重要的事情上。",
+                       "設定每日反思時間，從經驗中學習。",
+                       "用積極等待取代消極等待，等待時也能做有意義的事。",
+                       "建立情緒急救包，知道如何快速調節情緒。",
+                       "學會說「夠了」，知道什麼時候該停止。",
+                       "用小勝利建立動力，大目標需要小成功來支撐。",
+                       "建立彈性思維，計劃改變時不要崩潰。",
+                       "學會自我激勵，不要完全依賴外在動力。",
+                       "用系統思考解決問題，看見問題背後的模式。",
+                       "建立恢復力，挫折後能快速重新站起來。",
+                       "學會優先順序，重要的事情先做。",
+                       "用成長記錄激勵自己，看見自己的進步。",
+                       "建立支持網絡，有人理解你的目標和挑戰。",
+                       "學會適應性規劃，計劃要能隨情況調整。",
+                       "用正向想像克服恐懼，想像成功的感覺。",
+                       "建立個人使命宣言，知道自己為什麼而努力。",
+                       "學會情緒預測，預期可能的情緒反應。",
+                       "用微習慣開始改變，小改變累積成大轉變。",
+                       "建立學習心態，把挑戰看成成長機會。",
+                       "學會說「我可以學會」取代「我不會」。",
+                       "用環境設計支持目標，讓環境幫你成功。",
+                       "建立復原計劃，知道失敗後如何重新開始。",
+                       "學會慶祝進步，不只是慶祝最終成果。",
+                       "用時間審計了解時間都花在哪裡。",
+                       "建立個人標準，不要完全依賴他人評價。"
+            ],
+            'social-awareness': [
+                // 社會覺察 (72個)
+               "世界不只是你一個人的舞台，但你依然能發光。",
+  "多聽一點，少批評一點，你會交到更多朋友。",
+  "一句「我懂你」有時比一百句「加油」更有力量。",
+  "別怕和別人不同，那正是你能帶來的禮物。",
+  "學會欣賞差異，你會發現世界比想像中精彩。",
+  "尊重別人，也是在替自己加分。",
+  "給別人一點耐心，你會看到意想不到的溫柔。",
+  "多一份理解，就少一場誤會。",
+  "有時候最酷的力量，就是願意傾聽。",
+  "別人的努力也值得被掌聲鼓勵。",
+  "記住：你不需要喜歡所有人，但你可以選擇善良。",
+  "當你願意聽故事，你的人生也會更完整。",
+  "每一次真心的「我懂你」，都會讓關係更靠近。",
+  "別人跟你不同，不代表有人一定要錯。",
+  "試著站在對方的角度，你會長出新的視野。",
+  "一個微笑，可能是別人今天的救贖。",
+  "你能當那個給予光的人，而不是製造陰影的人。",
+  "說一句鼓勵，可能改變別人一天的心情。",
+  "有時候，陪伴比解決問題更重要。",
+  "世界上最稀缺的資源，就是願意理解。",
+  "你看到的只是表面，每個人都有不為人知的戰役。",
+  "別人沉默，不代表拒絕，有時只是需要時間。",
+  "一句「辛苦了」比「你應該」更貼心。",
+  "學會讀懂氛圍，你會更快樂地相處。",
+  "尊重不同文化，是心靈的旅行。",
+  "不要急著下判斷，先看看他眼中的風景。",
+  "溫柔一點，世界就會回應你更多溫柔。",
+  "你給出去的理解，其實也在療癒自己。",
+  "別人的故事，可能正好是你的答案。",
+  "懂得鼓掌的人，永遠不會孤單。",
+  "學會欣賞，會讓你變得更受歡迎。",
+  "你不需要替別人扛起一切，但能陪著他走一段路。",
+  "善意不是軟弱，而是一種勇敢。",
+  "當你給別人空間，你也會獲得自由。",
+  "與其急著評論，不如先用心聽。",
+  "差異是禮物，不是障礙。",
+  "把「批評」換成「好奇」，會開啟新的對話。",
+  "看到別人閃耀的時候，記得一起拍手。",
+  "同理心不是超能力，但能讓世界更溫柔。",
+  "你的一句善意，可能是別人最難忘的回憶。",
+  "多一點包容，少一點對立，你會更快樂。",
+  "尊重別人的選擇，也是在尊重人生的多樣性。",
+  "別人有故事，你有耐心，兩者一遇就會有奇蹟。",
+  "用眼睛看世界，用心去感受，會有不同風景。",
+  "別把不同當威脅，把它當機會。",
+  "你的溫柔，會在別人心裡留下光。",
+  "理解比爭贏更重要。",
+  "在誤會裡加一點理解，衝突就會變少。",
+  "給予支持，不需要理由，因為你也會需要。",
+  "不要急著改變別人，先欣賞他原本的樣子。",
+  "有些人只是需要一個「我懂」就能繼續走下去。",
+  "你不需要拯救所有人，但你可以選擇善待。",
+  "別人的成功，從來不會減少你的價值。",
+  "一句真誠的讚美，比冷漠有力量一千倍。",
+  "當你願意看見別人的努力，你也會被看見。",
+  "保持好奇，世界會回饋你驚喜。",
+  "尊重別人的節奏，你也能跑好自己的馬拉松。",
+  "社會是多彩的，而你就是其中的一種顏色。",
+  "別害怕差異，那是學習的捷徑。",
+  "選擇理解，永遠比選擇懷疑更勇敢。",
+  "你給別人的感受，會在不知不覺中成為你的名片。",
+  "多一些「我懂你」，少一些「你應該」。",
+  "試著看到別人的閃光點，你也會更亮。",
+  "真心欣賞，能打開很多門。",
+                       "你的善意，也許是別人今天唯一的力量。",
+                       "學會看見別人眼裡的故事，你會成為一個更完整的人。",
+                       "理解差異，是一種大人的浪漫。",
+                       "別急著輸贏，先理解彼此。",
+                       "一個懂得傾聽的人，永遠有人願意靠近。",
+                       "社會不是黑白，而是五彩斑斕。",
+                       "當你給予善意，世界也會為你留位置。",
+                       "你不會懂所有人，但每個人都值得被尊重。"
+            ],
+            'relationship': [
+                // 人際技巧 (72個)
+                "先當一個好聽眾，你就已經贏了一半。",
+  "真誠是交朋友的必殺技，永遠不會過期。",
+  "衝突不是終點，而是重新理解彼此的機會。",
+  "說感受比爭對錯更能拉近距離。",
+  "朋友不在多，真心的幾個就很夠。",
+  "一個笑容，可能比一大段話更有力量。",
+  "關係不是經營，而是一起陪著走。",
+  "說出口的善意，會帶來意想不到的迴響。",
+  "道歉不丟臉，反而會讓你更強大。",
+  "會分享的人，才會有更多人願意靠近。",
+  "團隊不是零摩擦，而是會修補裂縫。",
+  "說「我懂你」比「你應該」更有溫度。",
+  "誠懇的人，永遠最受歡迎。",
+  "真朋友，就是低潮時還在身邊的那個人。",
+  "別害怕表達自己，沉默解決不了問題。",
+  "一句「謝謝你」的力量，比你想像大得多。",
+  "會聽人說話，也要學會讓別人聽你。",
+  "團隊合作，不是分工，而是互相補位。",
+  "把「你」換成「我們」，氣氛會完全不同。",
+  "一個懂得稱讚的人，永遠人緣最好。",
+  "好的關係應該讓你更有能量，而不是更累。",
+  "朋友就是能一起胡鬧，也能一起安靜。",
+  "不完美的表達，也勝過什麼都不說。",
+  "真心的支持，比空泛的鼓勵更有用。",
+  "友情最需要的，不是完美，而是陪伴。",
+  "學會放下面子，才會贏得信任。",
+  "在關係裡，誠實永遠比技巧重要。",
+  "能夠慶祝別人的成功，是成熟的象徵。",
+  "衝突後還能修復，才是真正的強大。",
+  "不怕意見不同，只怕不願交流。",
+  "學會笑著給建議，而不是冷冷地批評。",
+  "真正的支持，是在別人最需要時出現。",
+  "關係的厚度，是用時間和心堆疊的。",
+  "記住別人說過的小事，就是最好的貼心。",
+  "一句「我在」比任何大道理都管用。",
+  "願意承擔責任的人，才會贏得尊重。",
+  "會給予，也要學會接受，這是平衡。",
+  "多說一句感謝，就少一分誤會。",
+  "會欣賞別人的人，自己也會被欣賞。",
+  "真朋友會讓你變得更勇敢。",
+  "分享快樂會加倍，分享痛苦會減半。",
+  "學會在對話中留空間，沉默也是一種理解。",
+  "一個真誠的擁抱，勝過一百句安慰。",
+  "關係裡，脆弱不是弱點，而是橋樑。",
+  "一句「辛苦了」能讓對方走得更遠。",
+  "關係不是贏輸，而是一起往前走。",
+  "誠懇的批評，比虛假的讚美更有價值。",
+  "不必每次都同意，但每次都要尊重。",
+  "友情就像植物，需要澆水，也需要陽光。",
+  "會道歉的人，才懂得愛。",
+  "在關係裡，幽默能化解很多結。",
+  "別怕展現真心，真心才會換真心。",
+  "多一點理解，少一點指責，關係會更輕鬆。",
+  "朋友就是能接受你全部的人，不只優點。",
+  "一段好關係，能讓你更相信自己。",
+  "說出口的支持，會讓對方更有力量。",
+  "人與人之間，最短的距離是一句真話。",
+  "會給予空間的人，最不容易被遺忘。",
+  "多一句鼓勵，就能多一份信任。",
+  "和朋友一起傻笑，也是人生的能量補給。",
+  "關係不是交易，而是雙方的禮物。",
+  "一句「別擔心，有我在」很珍貴。",
+  "分享失敗，比炫耀成功更能拉近彼此。",
+  "別怕說「我需要幫忙」，這也是一種勇敢。",
+  "會保護邊界的人，也最懂得尊重。",
+  "關係裡，信任是慢慢累積的。",
+  "你對朋友的態度，就是你人緣的樣子。",
+  "把欣賞放在嘴邊，把責備放慢一點。",
+  "一段好的友情，會陪你走過很多版本的自己。",
+  "多一句「我懂」，就少一句爭執。",
+  "別低估一句關心，可能是別人的救生圈。",
+  "真朋友，是會在黑暗裡點燈給你的人。",
+  "會合作的人，才有機會一起贏。"
+            ],
+            'decision-making': [
+                // 負責任決定 (72個)
+                "做決定時，不要只看今天，也看看明天。",
+  "問問自己：這樣做，會讓未來的我感謝還是後悔？",
+  "先停一下，思考再出手，你就已經比昨天更進步。",
+  "成熟不是年紀，而是敢扛起自己選擇的後果。",
+  "沒有最完美的決定，只有最真心的決定。",
+  "做錯沒關係，反思才是升級的關鍵。",
+  "想清楚「為什麼」，再去想「怎麼做」。",
+  "一時的方便，可能換來長久的麻煩。",
+  "不做決定，本身就是一種決定。",
+  "負責任不是壓力，而是一種被信任的榮耀。",
+  "先問自己：這件事只影響我，還是會影響別人？",
+  "失敗的選擇，也是未來的教材。",
+  "做對的事，有時比做容易的事更重要。",
+  "答案不必完美，但要勇敢。",
+  "責任感不是鎖鏈，而是一種自由。",
+  "承認錯誤，不會讓你掉價，反而更受尊敬。",
+  "在乎別人很重要，但別忘了自己也在清單裡。",
+  "短暫的快樂，換不來長遠的安心。",
+  "別怕選錯，怕的是不學習。",
+  "決定之後，就勇敢接受結果，這才是真正的強大。",
+  "先把資訊收集完整，好決定需要好材料。",
+  "每一次決定，都是一次自我對話。",
+  "勇敢不是不怕錯，而是敢承擔錯。",
+  "拖延不會讓答案更好，只會讓心更亂。",
+  "有時候最好的決定，是先暫停一下。",
+  "問自己：這個選擇會不會縮小，還是擴大我的未來？",
+  "不要小看小小的決定，它們會慢慢堆出你的人生。",
+  "做決定前，先聽聽不同的聲音。",
+  "有時候「不」也是一個勇敢的選擇。",
+  "決定不是猜對答案，而是走出自己的路。",
+  "多想一步，少留一分遺憾。",
+  "你現在的決定，都是未來的伏筆。",
+  "別怕承擔，因為那是你成長最快的方式。",
+  "不確定時，先想想：什麼最符合我的價值觀？",
+  "承擔責任的人，永遠會更被信任。",
+  "勇敢選擇，也要勇敢調整。",
+  "最好的決定，是能讓你晚上安心睡覺的決定。",
+  "每一個小選擇，都在塑造你的大未來。",
+  "敢說「我負責」，才是真的成熟。",
+  "不要為了討好別人，而犧牲自己真正想要的。",
+  "決定不一定要快，但一定要真誠。",
+  "長期的幸福，勝過短期的刺激。",
+  "想清楚風險，但別因此停下腳步。",
+  "不要怕後悔，怕的是你什麼都沒選。",
+  "做決定前，先問：這會讓我更靠近夢想嗎？",
+  "有時候錯誤決定，比沒有決定更有價值。",
+  "你永遠有權利修正自己的方向。",
+  "勇敢做自己認同的決定，而不是別人期待的。",
+  "想清楚後果，再享受選擇的自由。",
+  "不要小看「現在」，它正在創造「未來」。",
+  "做決定之前，先想想：這對大家公平嗎？",
+  "選擇有時候是權利，有時候是責任。",
+  "決定不只是腦袋的事，也是心的選擇。",
+  "別忘了，決定後的行動才是真正的答案。",
+  "錯誤的路也能教你怎麼找到正確的方向。",
+  "真正的勇敢，是承認「我可能錯了」。",
+  "一個選擇，可能改變你，也可能改變別人。",
+  "快樂的決定，是心裡也能說「Yes」的那個。",
+  "不要害怕不同的意見，那是幫你看得更遠的工具。",
+  "做決定之前，先深呼吸，你會更清楚。",
+  "真正的智慧，不是避免錯，而是學會修正。",
+  "別把決定當壓力，它是你主導人生的證明。",
+  "每一個決定，都是練習責任感的機會。",
+  "勇敢承擔，會讓你更自由。",
+  "問問自己：這是不是我想成為的那個人會做的事？",
+  "不確定時，先選擇善良。",
+  "別人能給你建議，但選擇永遠是你的。",
+  "負責任不是累贅，而是成長的加速器。",
+  "決定之後，不必後悔，只要不斷調整。",
+  "有時候小小的堅持，就是最重要的決定。",
+  "不要急著給自己壓力，做了就是一種進步。",
+  "你永遠可以再選一次，這就是人生的彈性。",
+  "記住：最重要的決定，是選擇成為怎樣的人。"
+            ]
+        };
+       
+        // 獲得解答
+        function getAnswer() {
+            const button = document.getElementById('askButton');
+            const answerArea = document.getElementById('answerArea');
+            const answerText = document.getElementById('answerText');
+            const answerNumber = document.getElementById('answerNumber');
+            const categoryBadge = document.getElementById('categoryBadge');
+            const levelUpNotice = document.getElementById('levelUpNotice');
+           
+            button.classList.add('button-press');
+           
+            // 選擇類別
+            let selectedAnswers;
+            let categoryName;
+            let categoryColor;
+           
+            if (gameData.selectedCategory === 'random') {
+                const categories = Object.keys(answers);
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                selectedAnswers = answers[randomCategory];
+                categoryName = getCategoryName(randomCategory);
+                categoryColor = getCategoryColor(randomCategory);
+            } else {
+                selectedAnswers = answers[gameData.selectedCategory];
+                categoryName = getCategoryName(gameData.selectedCategory);
+                categoryColor = getCategoryColor(gameData.selectedCategory);
+            }
+           
+            // 隨機選擇答案
+            const randomIndex = Math.floor(Math.random() * selectedAnswers.length);
+            const selectedAnswer = selectedAnswers[randomIndex];
+           
+            setTimeout(() => {
+                answerText.textContent = selectedAnswer;
+                answerNumber.textContent = `${randomIndex + 1}/${selectedAnswers.length}`;
+                categoryBadge.textContent = categoryName;
+                categoryBadge.className = `category-badge px-2 py-1 rounded-full text-xs font-medium ${categoryColor}`;
+               
+                answerArea.classList.remove('hidden');
+                answerArea.classList.add('answer-appear');
+               
+                // 更新遊戲數據
+                gameData.exp += 10;
+                gameData.todayCount += 1;
+                gameData.totalCount += 1;
+               
+                // 檢查升級
+                let leveledUp = false;
+                while (gameData.exp >= 100) {
+                    gameData.exp -= 100;
+                    gameData.level += 1;
+                    leveledUp = true;
+                }
+               
+                if (leveledUp) {
+                    levelUpNotice.classList.remove('hidden');
+                    levelUpNotice.classList.add('level-up');
+                    setTimeout(() => {
+                        levelUpNotice.classList.add('hidden');
+                        levelUpNotice.classList.remove('level-up');
+                    }, 3000);
+                }
+               
+                // 更新連續天數
+                const today = new Date().toDateString();
+                if (gameData.lastDate !== today) {
+                    if (gameData.todayCount === 1) {
+                        gameData.streakCount += 1;
+                    }
+                    gameData.lastDate = today;
+                }
+               
+                updateUI();
+                saveGameData();
+                button.classList.remove('button-press');
+            }, 200);
+           
+            setTimeout(() => {
+                answerArea.classList.remove('answer-appear');
+            }, 800);
+        }
+       
+        // 獲得類別名稱
+        function getCategoryName(category) {
+            const names = {
+                'self-awareness': '自我覺察',
+                'self-management': '自我管理',
+                'social-awareness': '社會覺察',
+                'relationship': '人際技巧',
+                'decision-making': '負責任決定'
+            };
+            return names[category] || '隨機';
+        }
+       
+        // 獲得類別顏色
+        function getCategoryColor(category) {
+            const colors = {
+                'self-awareness': 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
+                'self-management': 'bg-green-500/20 text-green-300 border border-green-500/30',
+                'social-awareness': 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30',
+                'relationship': 'bg-pink-500/20 text-pink-300 border border-pink-500/30',
+                'decision-making': 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
+            };
+            return colors[category] || 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+        }
+       
+        // 初始化
+        window.onload = function() {
+            loadGameData();
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9723955ef33a8088',t:'MTc1NTcxMDY1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
